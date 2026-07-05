@@ -1,0 +1,72 @@
+Here's the implementation plan based on the requirements:
+
+---
+
+## Implementation Plan: Telecoms Security Marketing Site
+
+### Tech Stack
+- Pure HTML/CSS/JS — no build step, fully portable
+- **Three.js** (CDN) — 3D spinning globe
+- **Google Fonts** (CDN) — `Share Tech Mono` for terminal/telex aesthetic
+
+### File Structure
+```
+marketing-design-web/
+├── index.html
+├── css/
+│   └── style.css
+└── js/
+    ├── config.js      ← editable incident data
+    ├── globe.js       ← Three.js globe setup + camera zoom
+    ├── incidents.js   ← cycling, markers, telex animation
+    └── main.js        ← wires everything together
+```
+
+---
+
+### Globe (`globe.js`)
+- Three.js `WebGLRenderer` + perspective camera
+- Earth sphere with a public-domain texture
+- Semi-transparent wireframe overlay on a slightly larger sphere for a grid/futuristic feel
+- Outer glow sphere (additive blending, cyan/green tint)
+- Starfield particle system in the background
+- Slow auto-rotation on Y axis
+
+### Incident Cycling (`incidents.js`)
+Every ~6 seconds:
+1. Pick next incident from `config.js`
+2. Convert lat/lon → 3D point on sphere surface
+3. Smoothly lerp camera to zoom toward that point (TWEEN-style animation)
+4. Drop a pulsing dot marker at the location
+5. Populate and trigger the telex panel
+
+### Telex Animation
+- JS interval reveals one character every ~40ms
+- Panel lines: `LOCATION`, `TIME`, `SEVERITY`, `DETAILS`
+- Blinking block cursor appended while typing
+- Severity colour-coded: `CRITICAL` → red, `HIGH` → orange, `MEDIUM` → yellow, `LOW` → green
+
+### Config (`config.js`)
+```js
+const INCIDENTS = [
+  {
+    city: "Tokyo", country: "Japan",
+    lat: 35.68, lon: 139.69,
+    time: "14:23 JST", severity: "HIGH",
+    details: "SS7 MAP spoofing detected on Tier-1 interconnect."
+  },
+  // ...
+]
+const CYCLE_INTERVAL_MS = 6000;
+```
+
+### Styling (`style.css`)
+- Background: `#050810` (near-black blue-black)
+- Primary text/accents: `#00ffcc` (cyan-green)
+- Telex panel: dark semi-transparent box, `1px` glowing border, scanline pseudo-element overlay
+- Futuristic corner brackets on the panel using `::before` / `::after`
+- Full-viewport canvas, panel overlaid bottom-left
+
+---
+
+Ready to implement this? Any changes to the stack, colour palette, or incident data format before I start?

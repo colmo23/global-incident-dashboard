@@ -1,0 +1,5 @@
+Marketing type website to highlight the work done by a global 3rd line support team for a telecoms security company.
+Picture of a spinning globe. Every few seconds zoom in on a part of the world with a time, city, country and details of the incident and its severity. Allow these details to be configurable.
+Globe and design should be technical and futuristic. 
+Text should appear character by character like telex. 
+Have a dark background

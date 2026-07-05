@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Global Security Operations — SentinelOps</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="globe-canvas"></canvas>
+
+  <div id="intro-screen">
+    <div id="intro-text"></div>
+    <button id="intro-skip">SKIP ›</button>
+  </div>
+
+  <header class="site-header">
+    <div class="header-left">
+      <span class="logo-mark">◈</span>
+      <span class="company-name">ENEA <span class="accent">NETWORK SECURITY</span></span>
+    </div>
+    <div class="header-center">
+      <span class="tagline">Engineering Maintenance</span>
+    </div>
+    <div class="header-right">
+      <span class="status-dot"></span>
+      <span class="status-text">GLOBAL MONITORING</span>
+    </div>
+  </header>
+
+  <div class="incident-panel" id="incident-panel">
+    <div class="panel-header">
+      <span class="panel-title">ENGINEERING REQUEST</span>
+      <span class="panel-id" id="panel-id">—</span>
+    </div>
+    <div class="panel-body">
+      <div class="field-row">
+        <span class="field-label">LOCATION</span>
+        <span class="field-value" id="field-location"></span>
+      </div>
+      <div class="field-row">
+        <span class="field-label">TIME</span>
+        <span class="field-value" id="field-time"></span>
+      </div>
+      <div class="field-row">
+        <span class="field-label">SEVERITY</span>
+        <span class="field-value" id="field-severity"></span>
+      </div>
+      <div class="field-row details-row">
+        <span class="field-label">DETAILS</span>
+        <span class="field-value" id="field-details"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="coord-display" id="coord-display"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
